@@ -24,7 +24,6 @@ h2
     font-family: 'pixel';
 }
 
-
 body {
     background-color: #070707;
     display: flex;
@@ -195,6 +194,11 @@ body {
     visibility: visible;
 }
 
+.tooltip:first-of-type .tooltiptext:first-of-type
+{
+    visibility: visible;
+}
+
 @media (max-width: 1000px){
     .tooltip:first-of-type .tooltiptext:first-of-type
     {
@@ -203,3 +207,267 @@ body {
         margin-left: -105px;
     }
 }
+
+/* Back Link Styling */
+.back-btn {
+    position: absolute;
+    top: 25px;
+    left: 25px;
+    font-family: 'pixel', monospace;
+    font-size: 0.9rem;
+    color: #4a4a4a;
+    text-decoration: none;
+    padding: 6px 12px;
+    background-color: #1a1a1a;
+    border: 1px solid #2a2a2a;
+    transition: color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+    z-index: 10;
+}
+
+.back-btn:hover {
+    color: #cc693b;
+    background-color: #000000;
+    transform: scale(1.05);
+}
+
+@media (max-width: 600px) {
+    .back-btn {
+        top: 15px;
+        left: 15px;
+        font-size: 0.75rem;
+        padding: 4px 8px;
+    }
+}
+
+/* --- Bottom Album Drawer Panel --- */
+.albums-drawer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background-color: #0d0d0d;
+    border-top: 2px solid #222;
+    transform: translateY(calc(100% - 40px));
+    transition: transform 0.3s ease-in-out;
+    z-index: 1000;
+}
+
+.albums-drawer.open {
+    transform: translateY(0);
+}
+
+.drawer-toggle-btn {
+    position: absolute;
+    top: -35px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #0d0d0d;
+    border: 2px solid #222;
+    border-bottom: none;
+    color: #4a4a4a;
+    font-family: 'pixel', monospace;
+    font-size: 1rem;
+    padding: 6px 20px;
+    cursor: pointer;
+    border-radius: 6px 6px 0 0;
+    transition: color 0.2s, background-color 0.2s;
+}
+
+.drawer-toggle-btn:hover {
+    color: #cc693b;
+    background-color: #1a1a1a;
+}
+
+.albums-drawer.open .arrow-icon {
+    display: inline-block;
+    transform: rotate(180deg);
+}
+
+.drawer-content {
+    padding: 20px;
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.drawer-content h3 {
+    color: white;
+    font-family: 'pixel', monospace;
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+}
+
+.album-grid {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.album-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    width: 100px;
+    transition: transform 0.2s ease;
+}
+
+.album-item:hover {
+    transform: scale(1.05);
+}
+
+.album-item img {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border: 1px solid #333;
+    margin-bottom: 8px;
+}
+
+.album-item span {
+    color: #a0a0a0;
+    font-family: 'pixel', monospace;
+    font-size: 0.75rem;
+}
+
+.album-item:hover span {
+    color: #cc693b;
+}
+
+/* --- Home Page Specific Styles --- */
+.home-body {
+    background-color: #070707;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.home-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 600px;
+    width: 100%;
+    text-align: center;
+}
+
+.home-container h1.home-title {
+    display: block !important; /* Overrides the hidden h1 from other pages */
+    color: white;
+    font-family: 'pixel', monospace;
+    font-size: 2rem;
+    margin-bottom: 10px;
+    letter-spacing: 2px;
+}
+
+.home-subtitle {
+    color: #4a4a4a;
+    font-family: 'pixel', monospace;
+    font-size: 0.9rem;
+    margin-bottom: 35px;
+    letter-spacing: 1px;
+}
+
+.home-album-grid {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    width: 100%;
+}
+
+.home-album-grid .album-item {
+    width: 130px;
+}
+
+.home-album-grid .album-item img {
+    width: 130px;
+    height: 130px;
+    border: 1px solid #222;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.home-album-grid .album-item:hover img {
+    border-color: #cc693b;
+    transform: scale(1.05);
+}
+
+.home-album-grid .album-item span {
+    font-size: 0.8rem;
+    margin-top: 8px;
+}
+
+/* --- Drawer Iframe Container --- */
+.drawer-iframe {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 250px; /* Adjust height based on expanded panel content size */
+    border: none;
+    z-index: 1000;
+    pointer-events: none; /* Allows clicks to pass through empty space */
+}
+
+/* Re-enable pointer events inside iframe contents */
+.drawer-iframe {
+    pointer-events: auto;
+}
+
+.highlight-album
+{
+    font-weight: 900;
+}
+/* --- Home Page Social Icon Adjustments --- */
+.home-social {
+    margin-top: 1px;
+    margin-bottom: 25px;
+}
+
+.twitter-link:hover svg {
+    color: #ffffff; /* Twitter/X white hover or pick a custom accent color */
+}
+
+/* --- "NEW" Badge --- */
+.new-badge {
+    display: inline-block;
+    background-color: #cc693b;
+    color: #070707;
+    font-family: 'pixel', monospace;
+    font-size: 0.6rem;
+    font-weight: normal;
+    padding: 1px 4px;
+    margin-left: 4px;
+    vertical-align: middle;
+    letter-spacing: 0.5px;
+    line-height: 1.2;
+}
+
+/* --- Album Border & Label --- */
+.home-album-grid .album-item.album-card {
+    position: relative;
+    width: 148px; /* 130px image + 8px padding & 1px border on each side */
+    padding: 8px;
+    border: 1px solid #cc693b;
+    background-color: #0d0d0d;
+    align-self: flex-start;
+}
+
+.home-album-grid .album-item.album-card::before {
+    content: "ALBUM";
+    position: absolute;
+    top: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #070707;
+    color: #cc693b;
+    font-family: 'pixel', monospace;
+    font-size: 0.6rem;
+    padding: 0 6px;
+    letter-spacing: 1px;
+}
+/* idk */
